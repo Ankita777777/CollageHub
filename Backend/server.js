@@ -10,20 +10,28 @@ connectDB()
 
 const app = express()
 const allowedOrigins = [
-  "https://collage-hub11.vercel.app",
-  "http://localhost:5173", // local Vite dev
-];
+  'https://frontend-collagehub.vercel.app',
+  'http://localhost:5173', // local Vite dev
+]
 
-
+// Matches any Vercel preview URL of this project
+const previewPattern = /^https:\/\/frontend-collagehub[a-z0-9-]*\.vercel\.app$/
 
 app.use(
   cors({
-    origin: allowedOrigins,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    origin: function (origin, callback) {
+      // Allow requests with no origin (Postman, curl, server-to-server)
+      if (!origin || allowedOrigins.includes(origin) || previewPattern.test(origin)) {
+        return callback(null, true)
+      }
+      console.log('CORS blocked origin:', origin) // shows in Render logs
+      return callback(null, false)
+    },
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true,
   })
-);
+)
 
 
 app.use(express.json({ limit: '10mb' }))
