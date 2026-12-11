@@ -11,6 +11,11 @@ The goal of CollageHub is to make the college discovery and admission process ea
 💻 **GitHub Repository:** https://github.com/Ankita777777/CollageHub
 
 ---
+#Screenshort
+
+![image alt] (https://github.com/Ankita777777/CollageHub/blob/c8fa6624ae7bdbd6ad217fe5bb17997531e05d78/Screenshot%202026-12-11%20210952.png)
+
+
 
 ## 🚀 Key Features
 
